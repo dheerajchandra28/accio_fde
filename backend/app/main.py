@@ -1,18 +1,25 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-from app.db import init_db, check_db_health
+from fastapi.staticfiles import StaticFiles
+
+from app.db import check_db_health, init_db
+from app.logging_filter import install_redacting_log_filter
+from app.routes.eval import router as eval_router
+from app.routes.webhooks import router as webhooks_router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    install_redacting_log_filter()
     init_db()
     yield
 
 
 app = FastAPI(title="Dellivery NDR Rescue", version="0.1.0", lifespan=lifespan)
+app.include_router(eval_router)
+app.include_router(webhooks_router)
 
 
 @app.get("/health")
