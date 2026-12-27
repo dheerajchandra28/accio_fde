@@ -5,15 +5,16 @@ from app.engine.normalize import normalize_text
 _PIN_RE = re.compile(r"\b(\d{5,6})\b")
 _LANDMARK_PATTERNS = [
     re.compile(r"(?:landmark|near|opp(?:osite)?|behind)\s+([^,\n]+?)(?=\s*(?:,|\bpin(?:code)?\b|\d{5,6}|$))", re.IGNORECASE),
-    re.compile(r"([^,\n]+?)\s+(?:ke\s+paas|के\s*पास|அருகில்)\b", re.IGNORECASE),
+    re.compile(r"([^,\n]+?)\s+(?:ke\s+paas|के\s*पास|அருகில்)(?=\s|,|$)", re.IGNORECASE),
 ]
 _PREFIX_STRIP = re.compile(
     r"^(?:the\s+address\s+is\s+wrong\.?|address\s+galat\s+hai\.?|house\s+no\.?\s+is\s+missing\.?|"
     r"ghar\s+ka\s+number\s+missing\s+tha\.?|full\s+address\s*:?|new\s+address\s*:?|"
-    r"पता\s+गलत\s+है[।.]?|मेरा\s+पता\s*:?|முகவரி\s+தவறு[.|]?)\s*",
+    r"sorry\s*,?\s*(?:it\s+is)?|maaf\s+kijiye\s*,?|माफ़\s*कीजिए\s*,?|மன்னிக்கவும்\s*,?|"
+    r"पता\s+गलत\s+है[।.]?|मेरा\s+पता\s*:?|புதிய\s+முகவரி\s*:?|முகவரி\s+தவறு[.|]?)\s*",
     re.IGNORECASE,
 )
-_PIN_TRAIL = re.compile(r",?\s*(?:pin(?:code)?|पिनकोड|பின்கோடு)?\s*[:\-]?\s*\d{5,6}\s*$", re.IGNORECASE)
+_PIN_TRAIL = re.compile(r",?\s*(?:pin(?:code)?|पिनकोड|பின்கோடு)?\s*[:\-]?\s*\d{5,6}(?:\s+(?:hai|है))?\s*$", re.IGNORECASE)
 
 
 @dataclass

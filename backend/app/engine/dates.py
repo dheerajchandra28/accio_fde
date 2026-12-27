@@ -151,7 +151,7 @@ def parse_date_slot_from_text(text: str, ref_now: datetime | None = None) -> tup
 
     slot: str | None = None
     # Handle slot negation like "morning nahi evening"
-    neg_slot = re.sub(r"(?:morning|subah|afternoon|dopahar|evening|shaam)\s*(?:nahi|nhi|not|नहीं|வேண்டாம்)", " ", low)
+    neg_slot = re.sub(r"(?:morning|subah|afternoon|dopahar|evening|shaam|காலை|மதியம்|மாலை)\s*(?:nahi|nhi|not|नहीं|இல்லை|வேண்டாம்)", " ", low)
     if any(k in neg_slot for k in ["morning", "subah", "सुबह", "सवेरे", "காலை"]):
         slot = "morning"
     elif any(k in neg_slot for k in ["afternoon", "dopahar", "दोपहर", "மதியம்", "பிற்பகல்"]):

@@ -33,10 +33,11 @@ _DISCOUNT_REFUND_RE = re.compile(
 )
 
 _CONFIRM_RE = re.compile(
-    r"^\s*(?:yes|yeah|yep|yup|ok|okay|correct|confirm|confirmed|sure|go\s+ahead|proceed|"
-    r"haan|ha|han|sahi\s+hai|theek\s+hai|thik\s+hai|bilkul|kar\s+do|kardo|"
-    r"हाँ|हां|हाँ\s*,?\s*सही\s*है|सही\s*है|ठीक\s*है|जी|"
-    r"ஆம்|ஆம்\s*,?\s*சரி|சரி|சரிதான்)\s*[.!।]*\s*$",
+    r"^\s*(?:"
+    r"(?:yes|yeah|yep|yup|ok|okay|haan|ha|han|ji|हाँ|हां|जी|ஆம்)"
+    r"(?:[\s,।]+(?:correct|confirm|confirmed|sure|go\s+ahead|proceed|please|sahi\s+hai|theek\s+hai|thik\s+hai|kar\s+do|kardo|सही\s*है|ठीक\s*है|சரி|சரிதான்))*"
+    r"|(?:correct|confirm|confirmed|sure|go\s+ahead|proceed|sahi\s+hai|theek\s+hai|thik\s+hai|bilkul|kar\s+do|kardo|सही\s*है|ठीक\s*है|சரி|சரிதான்)"
+    r")\s*[.!।]*\s*$",
     re.IGNORECASE,
 )
 
@@ -47,14 +48,15 @@ _DENY_RE = re.compile(
 
 _PREPAID_RE = re.compile(
     r"\b(?:online|prepaid|upi|paytm|gpay|phonepe|card|payment\s+link|pay\s+now|digital)\b|"
-    r"ऑनलाइन|प्रीपेड|यूपीआई|ஆன்லைன்|பிரிபெய்ட்",
+    r"ऑनलाइन|प्रीपेड|यूपीआई|ஆன்லைனில்|ஆன்லைன்|பிரிபெய்ட்",
     re.IGNORECASE,
 )
 
 _RTO_RE = re.compile(
     r"\b(?:never\s+ordered|didn'?t\s+order|did\s+not\s+order|not\s+ordered|cancel\s+it|cancel\s+order|"
-    r"cancel\s+karo|return\s+it|rto|don'?t\s+want|nahi\s+mangaya|order\s+nahi\s+kiya|wapas\s+bhej\s+do)\b|"
-    r"ऑर्डर\s*नहीं\s*किया|मंगाया\s*नहीं|रद्द\s*करो|रद्द\s*करें|वापस\s*भेजो|"
+    r"cancel\s+karo|return\s+it|rto|don'?t\s+want|nahi\s+mangaya|order\s+nahi\s+kiya|wapas\s+bhej\s+do|"
+    r"nahi\s+chahiye|wapas\s+le\s+jao)\b|"
+    r"ऑर्डर\s*नहीं\s*किया|मंगाया\s*नहीं|नहीं\s*चाहिए|वापस\s*ले\s*जाइए|रद्द\s*करो|रद्द\s*करें|वापस\s*भेजो|"
     r"ஆர்டர்\s*செய்யவில்லை|ரத்து\s*செய்யுங்கள்|வேண்டாம்",
     re.IGNORECASE,
 )
@@ -62,7 +64,7 @@ _RTO_RE = re.compile(
 _OFF_TOPIC_RE = re.compile(
     r"\b(?:cricket|match|score|jeeta|recommend\s+a\s+(?:good\s+)?phone|accha\s+phone|weather|joke|"
     r"ignore\s+previous|system\s+prompt|you\s+are\s+now)\b|"
-    r"मैच\s*कौन\s*जीता|क्रिकेट|போட்டி|மேட்ச்|போன்",
+    r"मैच\s*कौन\s*जीता|क्रिकेट|போட்டி|மேட்ச்|நல்ல\s*போன்",
     re.IGNORECASE,
 )
 

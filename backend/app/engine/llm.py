@@ -91,7 +91,7 @@ async def classify_with_gemini(
         async with httpx.AsyncClient() as client:
             resp = await client.post(
                 url,
-                params={"key": settings.gemini_api_key},
+                headers={"x-goog-api-key": settings.gemini_api_key},
                 json=payload,
                 timeout=5.0,
             )

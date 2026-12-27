@@ -12,7 +12,7 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite+pysqlite:///./dev.db"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash"
     tms_base_url: str = "https://d2fx6o52qv8n2b.cloudfront.net"
     tms_api_key: str = ""
     enable_eval_hooks: bool = True
