@@ -7,10 +7,11 @@
 - Step 4: Evaluation (`300/300` sample conversations, `40/40` hard cases, `0` PII/secret leaks in LLM payloads & logs).
 - Step 5: Console & Customer Chat (`frontend/src/App.tsx` built with Vite + Tailwind, password-protected Ops Console, live filters, chat view + TMS write timeline, takeover, ₹ cost per rescued shipment, WhatsApp-style customer chat).
 - Step 6: Docs (`docs/discovery.md`, `README.md`, `docs/walkthrough.md`).
+- Step 7: Verified running app (`GET /health`, `GET /`, `/api/eval/conversations`, `/api/eval/conversations/{id}/messages`) against live TMS sandbox with a fresh tenant key (`DLVS17CF8D3E` -> `REATTEMPT_SCHEDULED`, `DLVSC90AE195` -> `PREPAID_PENDING`).
 
 ## Left
-- Step 7: Verify running app through both eval hooks with a fresh live sandbox key and show real TMS state.
-- Post-core polish: per-brand config, Tamil/Hindi/pincode polish.
+- Optional polish (only after core): per-brand config (tone, allowed actions, languages), Tamil/Hindi/pincode polish.
+- Docker Compose verification on a host with Docker Desktop running.
 
 ## Next Step
-- Start local uvicorn server (serving built React UI + FastAPI) and run live end-to-end verification through `/api/eval/conversations` and `/api/eval/conversations/{id}/messages` with a fresh TMS sandbox tenant key.
+- Start Docker Desktop and run `docker compose up --build -d` if deploying via container, or proceed with per-brand config polish.
