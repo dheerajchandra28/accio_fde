@@ -3,8 +3,9 @@
 AI-assisted WhatsApp-style COD NDR rescue agent, resilient TMS write-back client, and password-protected Ops Console.
 
 ## Live / Local URLs
+- **Live Vercel URL:** https://acciofde.vercel.app
 - **Local / Docker App:** `http://localhost:8000` (Ops Console + WhatsApp Chat UI)
-- **Health Check:** `GET http://localhost:8000/health`
+- **Health Check:** `GET https://acciofde.vercel.app/health`
 - **Eval Hooks (when `ENABLE_EVAL_HOOKS=true`):**
   - `POST /api/eval/conversations`
   - `POST /api/eval/conversations/{id}/messages`
